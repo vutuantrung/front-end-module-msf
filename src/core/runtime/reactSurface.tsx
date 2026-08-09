@@ -1,0 +1,5 @@
+import { Component, type ErrorInfo, type ReactElement, type ReactNode } from "react";
+import { createRoot, type Root } from "react-dom/client";
+import type { ModuleContext, ModuleInstance } from "../contracts";
+class Boundary extends Component<{context:ModuleContext;children:ReactNode},{error:Error|null}>{state={error:null};static getDerivedStateFromError(error:Error){return{error}}componentDidCatch(error:Error,info:ErrorInfo){console.error(`[${this.props.context.moduleId}:${this.props.context.surface}] render failed`,error,info.componentStack)}render(){return this.state.error?<section role="alert"><strong>Module surface failed</strong><p>{this.state.error.message}</p></section>:this.props.children}}
+export function mountReactSurface(container:HTMLElement,initialContext:ModuleContext,render:(context:ModuleContext)=>ReactElement):ModuleInstance { let root:Root|null=createRoot(container); let context=initialContext; const draw=()=>root?.render(<Boundary context={context}>{render(context)}</Boundary>); draw(); return {update(next){context={...context,...next};draw()},unmount(){root?.unmount();root=null;container.replaceChildren()}}; }

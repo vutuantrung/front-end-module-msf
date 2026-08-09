@@ -1,0 +1,1 @@
+export type AsyncState<T>={status:"idle"|"loading"|"success"|"error";data?:T;error?:string}; export const idleState=<T>():AsyncState<T>=>({status:"idle"});

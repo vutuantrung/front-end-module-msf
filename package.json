@@ -1,0 +1,31 @@
+{
+  "name": "@mf/base-module",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.standalone.config.ts",
+    "typecheck": "tsc --noEmit",
+    "validate": "npm run typecheck && node tools/validate-module.mjs",
+    "build:contract": "tsc -p packages/module-contract/tsconfig.json",
+    "build:module": "vite build --config vite.module.config.ts && node tools/generate-manifest.mjs",
+    "build:standalone": "vite build --config vite.standalone.config.ts",
+    "build": "npm run validate && npm run build:module && npm run build:standalone",
+    "preview": "vite preview --outDir dist/standalone"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.11"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  }
+}

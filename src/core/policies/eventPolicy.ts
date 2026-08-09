@@ -1,0 +1,2 @@
+export function assertNamespacedEvent(moduleId: string, eventName: string): void { if (!eventName.startsWith(`${moduleId}.`)) throw new Error(`Event ${eventName} must start with ${moduleId}.`); }
+export function emitModuleEvent(context: {moduleId:string;events:{emit(type:string,payload:unknown):void}}, eventName:string,payload:unknown):void { assertNamespacedEvent(context.moduleId,eventName); context.events.emit(eventName,payload); }
